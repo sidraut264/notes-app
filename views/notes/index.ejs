@@ -1,0 +1,14 @@
+<h2>Your Notes</h2>
+<a href="/notes/new">➕ New Note</a> | <a href="/logout">Logout</a>
+<ul>
+  <% notes.forEach(note => { %>
+    <li>
+      <h3><%= note.title %></h3>
+      <p><%= note.content %></p>
+      <a href="/notes/<%= note._id %>/edit">✏️ Edit</a>
+      <form action="/notes/<%= note._id %>/delete" method="POST" style="display:inline;">
+        <button type="submit">🗑️ Delete</button>
+      </form>
+    </li>
+  <% }) %>
+</ul>
